@@ -106,7 +106,3 @@ STATUS_PAGE_URL = "https://stats.uptimerobot.com/NYJoEuz6w"
 COMBINED_CSS = True
 
 DISQUS_SITENAME = "codependentcodr"
-
-MAILCHIMP_SUBFORM_UUID = "ed1e503cf09db80010bf0e7eb"
-MAILCHIMP_SUBFORM_LID = "fc0932eb49"
-MAILCHIMP_SUBFORM_BASEURL = "mc.us18.list-manage.com"
