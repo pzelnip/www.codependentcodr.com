@@ -36,10 +36,6 @@ msgstr "Ditulis tanggal %(when)s di %(category)s"
 msgid "%(minutes)s min read"
 msgstr ""
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Suka artikel ini? Bagikan dengan teman-teman Anda!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Anda mungkin menikmati"

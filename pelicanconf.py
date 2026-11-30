@@ -92,8 +92,6 @@ MAIN_MENU = True
 GITHUB_CORNER_URL = "https://github.com/pzelnip/www.codependentcodr.com"
 GITHUB_CORNER_BG_COLOR = "#d9411e"
 
-ADD_THIS_ID = "ra-5ac30fba879b9110"
-
 GIT_SHA = get_git_sha()
 GIT_SHA_LINK = f"{GITHUB_CORNER_URL}/commit/{GIT_SHA}"
 

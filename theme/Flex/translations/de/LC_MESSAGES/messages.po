@@ -37,10 +37,6 @@ msgstr "Online seit %(when)s in %(category)s"
 msgid "%(minutes)s min read"
 msgstr "%(minutes)s Minuten zum lesen"
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Gef&auml;llt dir der Artikel? Dann teile ihn mit Freunden!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Eventuell auch interessant"

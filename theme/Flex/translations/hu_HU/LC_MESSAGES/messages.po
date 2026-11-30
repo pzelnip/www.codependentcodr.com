@@ -36,10 +36,6 @@ msgstr "A bejegyzés ideje: %(when)s, kategóriája: %(category)s"
 msgid "%(minutes)s min read"
 msgstr ""
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Ha tetszett a bejegyzés, oszd meg az ismerőseiddel is!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Talán tetszene"
