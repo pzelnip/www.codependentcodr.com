@@ -37,10 +37,6 @@ msgstr "Publikováno %(when)s v kategorii %(category)s"
 msgid "%(minutes)s min read"
 msgstr ""
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Líbí se Vám článek? Sdílejte jej s přáteli!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Mohlo by se Vám líbit"

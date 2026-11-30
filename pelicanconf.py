@@ -92,8 +92,6 @@ MAIN_MENU = True
 GITHUB_CORNER_URL = "https://github.com/pzelnip/www.codependentcodr.com"
 GITHUB_CORNER_BG_COLOR = "#d9411e"
 
-ADD_THIS_ID = "ra-5ac30fba879b9110"
-
 GIT_SHA = get_git_sha()
 GIT_SHA_LINK = f"{GITHUB_CORNER_URL}/commit/{GIT_SHA}"
 
@@ -106,7 +104,3 @@ STATUS_PAGE_URL = "https://stats.uptimerobot.com/NYJoEuz6w"
 COMBINED_CSS = True
 
 DISQUS_SITENAME = "codependentcodr"
-
-MAILCHIMP_SUBFORM_UUID = "ed1e503cf09db80010bf0e7eb"
-MAILCHIMP_SUBFORM_LID = "fc0932eb49"
-MAILCHIMP_SUBFORM_BASEURL = "mc.us18.list-manage.com"

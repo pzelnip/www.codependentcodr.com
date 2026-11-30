@@ -36,10 +36,6 @@ msgstr "%(when)s tarihinde %(category)s kategorisinde paylaşıldı"
 msgid "%(minutes)s min read"
 msgstr ""
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Bu makaleyi sevdiniz mi? Arkadaşlarınızla paylaşın!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Sevebilirsiniz"

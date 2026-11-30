@@ -36,10 +36,6 @@ msgstr "نوشته شده در تاریخ  %(when)s در  %(category)s"
 msgid "%(minutes)s min read"
 msgstr ""
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "از این مقاله لذت بردید؟ آن را با دوستانتان به اشتراک بگذارید!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "ممکن است علاق‏ه‌مند باشید به"
