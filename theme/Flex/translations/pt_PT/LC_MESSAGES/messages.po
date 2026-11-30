@@ -36,10 +36,6 @@ msgstr "Publicado em %(when)s na categoria %(category)s "
 msgid "%(minutes)s min read"
 msgstr "%(minutes)s min de leitura "
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "Gostou do artigo? Partilhe com seus amigos!"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "Artigos relacionados"

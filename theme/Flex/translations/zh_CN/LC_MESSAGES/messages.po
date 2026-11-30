@@ -38,10 +38,6 @@ msgstr "在 %(when)s 发布于 %(category)s 分类"
 msgid "%(minutes)s min read"
 msgstr "阅读时长 %(minutes)s 分钟"
 
-#: templates/article.html:64
-msgid "Like this article? Share it with your friends!"
-msgstr "喜欢这篇文章吗？将它与您的朋友分享吧！"
-
 #: templates/article.html:75
 msgid "You might enjoy"
 msgstr "您可能还喜欢"

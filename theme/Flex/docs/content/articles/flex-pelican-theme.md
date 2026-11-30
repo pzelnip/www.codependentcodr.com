@@ -31,7 +31,6 @@ Flex also offers integrations with multiple services.
 
 > You can easyly integrate with:
 
-> - AddThis
 > - Disqus
 > - Google Analytics
 > - Google Tag Manager
