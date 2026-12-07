@@ -22,6 +22,18 @@ SHA := $(shell git rev-parse --short HEAD)
 DEPLOY_TIME := $(shell date -u +"%Y-%m-%dT%H-%M-%SZ_%s")
 HOST := $(shell hostname)
 
+# Slack user ID to @-mention when a deploy fails, taken from the environment
+# (set as the SLACK_FAILURE_USER repository variable in GitHub); no mention if unset
+ifdef SLACK_FAILURE_USER
+SLACK_MENTION := <@$(SLACK_FAILURE_USER)>
+endif
+
+# Link to the GitHub Actions run, if we're running inside one (GitHub sets
+# these env vars on every run); empty when deploying from elsewhere
+ifdef GITHUB_RUN_ID
+RUN_LINK := \n<$(GITHUB_SERVER_URL)/$(GITHUB_REPOSITORY)/actions/runs/$(GITHUB_RUN_ID)|GitHub Actions run>
+endif
+
 RELATIVE ?= 0
 ifeq ($(RELATIVE), 1)
 	PELICANOPTS += --relative-urls
@@ -70,7 +82,10 @@ dockerpush:
 	docker push $(USER_NAME)/$(SITE_NAME):$(SHA)
 
 slackpost:
-	curl -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+	curl -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com$(RUN_LINK)\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+
+slackpost-failure:
+	curl -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"$(SLACK_MENTION) Deploy of $(SITE_NAME), $(SHA) FAILED.$(RUN_LINK)\", \"icon_emoji\": \":rotating_light:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
 
 cfinvalidate:
 	aws cloudfront create-invalidation --distribution-id ER3YIY14W87BX --paths '/*.html' '/' '/feeds/all.atom.xml'
@@ -86,4 +101,4 @@ update-dependencies:
 	uv lock --upgrade
 	uv sync
 
-.PHONY: html clean regenerate devserver stopserver publish s3_upload cleanbranches tag dockerbuild dockerrun dockerpush slackpost cfinvalidate deploy update-dependencies
+.PHONY: html clean regenerate devserver stopserver publish s3_upload cleanbranches tag dockerbuild dockerrun dockerpush slackpost slackpost-failure cfinvalidate deploy update-dependencies

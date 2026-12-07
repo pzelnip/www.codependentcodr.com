@@ -40,3 +40,11 @@ jobs:
         SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
         # USER: ???
         # HOST: ???
+
+    # Tell Slack (and ping a specific user) if any earlier step failed
+    - name: Notify Slack of failed deploy
+      if: failure()
+      run: make slackpost-failure
+      env:
+        SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
+        SLACK_FAILURE_USER: ${{ vars.SLACK_FAILURE_USER }}
