@@ -34,6 +34,10 @@ ifdef GITHUB_RUN_ID
 RUN_LINK := \n<$(GITHUB_SERVER_URL)/$(GITHUB_REPOSITORY)/actions/runs/$(GITHUB_RUN_ID)|GitHub Actions run>
 endif
 
+# Fail on HTTP errors (so a rejected post fails the step) and don't hang
+# forever if Slack stops responding
+SLACK_CURL := curl --fail --silent --show-error --connect-timeout 10 --max-time 30
+
 RELATIVE ?= 0
 ifeq ($(RELATIVE), 1)
 	PELICANOPTS += --relative-urls
@@ -82,10 +86,10 @@ dockerpush:
 	docker push $(USER_NAME)/$(SITE_NAME):$(SHA)
 
 slackpost:
-	curl -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com$(RUN_LINK)\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com$(RUN_LINK)\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
 
 slackpost-failure:
-	curl -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"$(SLACK_MENTION) Deploy of $(SITE_NAME), $(SHA) FAILED.$(RUN_LINK)\", \"icon_emoji\": \":rotating_light:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"$(SLACK_MENTION) Deploy of $(SITE_NAME), $(SHA) FAILED.$(RUN_LINK)\", \"icon_emoji\": \":rotating_light:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
 
 cfinvalidate:
 	aws cloudfront create-invalidation --distribution-id ER3YIY14W87BX --paths '/*.html' '/' '/feeds/all.atom.xml'
@@ -93,7 +97,11 @@ cfinvalidate:
 s3_upload:
 	docker run -e AWS_ACCESS_KEY_ID=$(AWS_ACCESS_KEY_ID) -e AWS_SECRET_ACCESS_KEY=$(AWS_SECRET_ACCESS_KEY) --rm -it -w /build $(SITE_NAME):latest ./s3_push.sh
 
-deploy: dockerbuild s3_upload tag dockerpush slackpost
+# Everything but the Slack post, so CI can tell a failed deploy apart from a
+# failed notification
+deploy-site: dockerbuild s3_upload tag dockerpush
+
+deploy: deploy-site slackpost
 
 # Upgrade everything in uv.lock to the newest versions pyproject.toml allows,
 # then install the result
@@ -101,4 +109,4 @@ update-dependencies:
 	uv lock --upgrade
 	uv sync
 
-.PHONY: html clean regenerate devserver stopserver publish s3_upload cleanbranches tag dockerbuild dockerrun dockerpush slackpost slackpost-failure cfinvalidate deploy update-dependencies
+.PHONY: html clean regenerate devserver stopserver publish s3_upload cleanbranches tag dockerbuild dockerrun dockerpush slackpost slackpost-failure cfinvalidate deploy-site deploy update-dependencies
