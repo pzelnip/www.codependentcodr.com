@@ -86,10 +86,10 @@ dockerpush:
 	docker push $(USER_NAME)/$(SITE_NAME):$(SHA)
 
 slackpost:
-	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com$(RUN_LINK)\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \":white_check_mark: Deployed $(SITE_NAME), $(SHA).  https://www.$(SITE_NAME).com$(RUN_LINK)\", \"icon_emoji\": \":rocket:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
 
 slackpost-failure:
-	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \"$(SLACK_MENTION) Deploy of $(SITE_NAME), $(SHA) FAILED.$(RUN_LINK)\", \"icon_emoji\": \":rotating_light:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
+	$(SLACK_CURL) -X POST --data-urlencode "payload={\"channel\": \"#$(SITE_NAME)\", \"username\": \"$(USER)@$(HOST)\", \"text\": \":x: $(SLACK_MENTION) Deploy of $(SITE_NAME), $(SHA) FAILED.$(RUN_LINK)\", \"icon_emoji\": \":rotating_light:\"}" https://hooks.slack.com/services/$(SLACK_TOKEN)
 
 cfinvalidate:
 	aws cloudfront create-invalidation --distribution-id ER3YIY14W87BX --paths '/*.html' '/' '/feeds/all.atom.xml'
